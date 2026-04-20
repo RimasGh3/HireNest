@@ -1,0 +1,45 @@
+
+services:
+  backend:
+    build: ./hirenest-backend
+    ports:
+      - "8080:8080"
+    env_file:
+      - ./hirenest-backend/.env
+    environment:
+      - DATABASE_HOST=localhost
+      - DATABASE_USER=admin
+      - DATABASE_PASSWORD=Rimasgh3@kfupm
+      - DATABASE_NAME=hirenest
+      - DATABASE_PORT=5432
+      - DATABASE_SSL_MODE=disable
+      - SERVER_PORT=8080
+      - CORS_ORIGIN=http://localhost:3000
+    depends_on:
+      - db
+
+  frontend:
+    build: ./hirenest-frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - ./hirenest-frontend/.env
+    environment:
+      - NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
+    depends_on:
+      - backend
+
+  db:
+    image: postgres:15
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: Rimasgh3@kfupm
+      POSTGRES_DB: hirenest
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata: 
